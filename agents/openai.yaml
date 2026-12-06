@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 视频镜头生成"
+  short_description: "从剧本拆分镜、写提示词，按镜头在 LibTV 或即梦选模型、试镜和验收"
+  default_prompt: "用 $ai-video-workflow 按我的剧本拆分镜，保留情绪节点，为关键镜头准备参考、提示词和平台试镜方案。"
+policy:
+  allow_implicit_invocation: true

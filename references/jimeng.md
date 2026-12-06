@@ -1,6 +1,6 @@
 # 即梦操作
 
-视频生成以主技能中的平台顺序为准。选定即梦后，按用户指定的网页或画布入口处理。需要操作国内即梦画布且未指定入口时，默认用官方全能画布 CLI `dreamina-canvas`，本机路径为 `~/.local/bin/dreamina-canvas`。官网另有短剧创作 CLI，按交付物选择。国内即梦画布使用即梦账号与对应空间的权益。[即梦官方安装页](https://jimeng.jianying.com/ai-tool/install?from_page=banner)
+视频生成以主技能中的平台顺序为准。选定即梦后，按用户指定的网页或画布入口处理。需要操作国内即梦画布且未指定入口时，优先用已安装的官方全能画布 CLI `dreamina-canvas`，按命令名或当前机器上的实际路径调用。仅有网页入口时，可在获准访问的即梦画布中完成素材绑定和操作。官网另有短剧创作 CLI，按交付物选择。国内即梦画布使用即梦账号与对应空间的权益。[即梦官方安装页](https://jimeng.jianying.com/ai-tool/install?from_page=banner)
 
 ## 连接与模型
 

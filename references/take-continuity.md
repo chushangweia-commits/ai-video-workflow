@@ -11,13 +11,13 @@
 | 只有本镜目标尾图 | 可确认希望到达的姿态与构图。 | 按剧本为本镜设计起势和通往目标的动作。若剧本还留有选择，把所选起势写作预案。 |
 | 用户描述或暂时无法查看的附件 | 记录用户转述的确切落点和仍待核对的内容。 | 可以据此起草并标注依据。若接点决定动作却毫无线索，索取尾帧、片尾或一句落点描述。只需预案时给出有条件的方案。 |
 
-本地素材可提取首帧或尾帧。从本技能目录运行以下命令，把素材和输出改为项目的实际路径，输出选在已有工作目录中的新文件。本机即梦附带的 FFmpeg 可直接传给工具，系统能找到 `ffmpeg` 时可省略该参数。[首尾帧工具](../vendor/seedance-2.0/scripts/extract_last_frame.py)
+本地取帧需要 Python 3 和 FFmpeg。下例从项目根目录运行，使用项目级安装的技能。其他安装方式按当前 `SKILL.md` 所在目录定位同一脚本。把素材路径换成采用版本，输出选在已有工作目录里的新文件。[首尾帧工具](../vendor/seedance-2.0/scripts/extract_last_frame.py)
 
 ```sh
-python3 vendor/seedance-2.0/scripts/extract_last_frame.py "/项目/素材/镜02-采用.mp4" \
-  --ffmpeg "/Applications/即梦 AI.app/Contents/Resources/agent/tools/ffmpeg/bin/ffmpeg" \
-  --output "/项目/工作/镜02-尾帧.png" --emit-record
+python3 ".agents/skills/ai-video-workflow/vendor/seedance-2.0/scripts/extract_last_frame.py" "素材/镜02-采用.mp4" --output "工作/镜02-尾帧.png" --emit-record
 ```
+
+Windows 可将 `python3` 换成可用的 `py -3` 或已确认是 Python 3 的 `python`。找不到 `ffmpeg` 时，可用 `--ffmpeg` 指定已有可执行文件的路径。macOS 的即梦应用包可在 `Contents/Resources/agent/tools/ffmpeg/bin/` 查找。环境无法执行脚本时，可在播放器定位剪辑出点，或请用户提供该帧。
 
 取首帧时加 `--first-frame` 并另取输出名。`--emit-record` 会列出待观察的项目，打开图片看过以后再填写。需要核对运动或声音时仍回看原片。
 

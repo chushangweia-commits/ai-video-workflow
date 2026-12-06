@@ -15,13 +15,10 @@
 
 ## 从文件取数，再看实际画面
 
-有本地样片时，用 `ffprobe` 读取容器时长、视频尺寸、像素宽高比、帧率信息、旋转元数据、色彩标记和音轨。以下用本机即梦自带的工具，有系统版时可直接运行 `ffprobe`。
+有本地样片时，用 `ffprobe` 读取容器时长、视频尺寸、像素宽高比、帧率信息、旋转元数据、色彩标记和音轨。下例从候选片所在目录运行。当前环境通过应用自带的 FFmpeg 工具读文件时，用实际的 `ffprobe` 或 `ffmpeg` 可执行文件调用同样的参数。只有播放器时，记录实际能核对的项目，将其余指标标为待核。
 
 ```sh
-"/Applications/即梦 AI.app/Contents/Resources/agent/tools/ffmpeg/bin/ffprobe" \
-  -v error -show_entries \
-  'format=duration:stream=index,codec_type,codec_name,width,height,sample_aspect_ratio,display_aspect_ratio,avg_frame_rate,r_frame_rate,pix_fmt,color_range,color_space,color_transfer,color_primaries,sample_rate,channels,channel_layout:stream_side_data=rotation:stream_tags=language,rotate' \
-  -of json "/项目/交付/候选.mp4"
+ffprobe -v error -show_entries "format=duration:stream=index,codec_type,codec_name,width,height,sample_aspect_ratio,display_aspect_ratio,avg_frame_rate,r_frame_rate,pix_fmt,color_range,color_space,color_transfer,color_primaries,sample_rate,channels,channel_layout:stream_side_data=rotation:stream_tags=language,rotate" -of json "候选.mp4"
 ```
 
 - **画面。** 用实际显示方向和像素宽高比判断横竖版。检查全速播放、按目标裁框预览、再停在容易出错的帧上，看抖动、闪烁、色带、口型和字幕遮挡。平均帧率用于初查，有变帧率或精确同步要求时再看逐帧时间戳。元数据缺项记作未知。
@@ -32,9 +29,7 @@
 怀疑只有静音轨时，可用同目录的 `ffmpeg` 解码选定音轨，配合监听检查。以下命令统计第一条音轨全段的采样，若各声道峰值和 RMS 均为 `-inf`，解码结果为数字静音。有信号的音轨还要与原录音或声点对照，才能核实是否为所需原声。
 
 ```sh
-"/Applications/即梦 AI.app/Contents/Resources/agent/tools/ffmpeg/bin/ffmpeg" \
-  -nostdin -hide_banner -i "/项目/交付/候选.mp4" -map 0:a:0 \
-  -af astats=metadata=0:reset=0 -f null -
+ffmpeg -nostdin -hide_banner -i "候选.mp4" -map 0:a:0 -af astats=metadata=0:reset=0 -f null -
 ```
 
 本页依据[上游多画幅规划](https://github.com/Emily2040/seedance-2.0/blob/v6.7.0/references/aspect-ratio-delivery.md)、[色彩交接](https://github.com/Emily2040/seedance-2.0/blob/v6.7.0/references/color-pipeline-aces.md)、[字幕和本地化](https://github.com/Emily2040/seedance-2.0/blob/v6.7.0/references/subtitles-localization.md)与[交付验收](https://github.com/Emily2040/seedance-2.0/blob/v6.7.0/references/delivery-qc.md)整理。

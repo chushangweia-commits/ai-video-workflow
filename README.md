@@ -1,6 +1,21 @@
 # AI 视频镜头生成
 
-用中文把剧本或参考片拆成分镜，写可提交的镜头提示词，从采用片段的剪辑出点续拍，或比较两条样片哪条更适合剪进成片。腾讯 WorkBuddy、Kimi Code、Codex、Claude Code 和 GitHub Copilot CLI 使用同一份技能包。[下载 ai-video-workflow.zip](https://raw.githubusercontent.com/chushangweia-commits/ai-video-workflow/main/downloads/ai-video-workflow.zip) · [完整技能说明](SKILL.md)
+把剧本、参考图或已拍片段交给 agent，可以从当前卡住的一镜开始，也可以一次拿到整段剧情的分镜和提示词。腾讯 WorkBuddy、Kimi Code、Codex、Claude Code 和 GitHub Copilot CLI 使用同一份中文技能包。[下载 ai-video-workflow.zip](https://raw.githubusercontent.com/chushangweia-commits/ai-video-workflow/main/downloads/ai-video-workflow.zip) · [完整技能说明](SKILL.md)
+
+## 它能帮你做什么
+
+| 制作时遇到的问题 | 可以得到什么 |
+| --- | --- |
+| 有剧本、产品图或角色图，要开始拍 | 把剧情拆成逐镜镜头卡，写清主体动作、机位、灯光和落幅。交付可粘贴的提示词，并标出哪张参考图负责人物、场景或首尾构图。[分镜与素材绑定](references/shot-prep.md) · [Seedance 提示词](references/seedance-directing.md) |
+| 群戏看不清谁在说话，或长镜头、音乐卡点难安排 | 排出人物站位、视线、摄影机路线和听者反应，把动作落到台词、鼓点或音效的具体一拍。[场面调度](references/scene-direction.md) · [声音与节拍](references/music-and-sync.md) |
+| 上一镜已经采用，下一镜接不上 | 从剪辑出点核对人物朝向、持物、光线和声点，写出下一镜从哪个动作开始。可以直接提供出点帧，也可以用随附脚本调用本机的 Python 3 和 FFmpeg 提取首尾帧。[续拍与取帧](references/take-continuity.md) |
+| 想试模型，或两条样片拿不准用哪条 | 按镜头最难控制的部分选择首图、首尾帧或多参考等模式。对比样片后标出可用区间、具体问题，以及剪掉几帧、局部修补或重拍的理由。[试镜与验收](references/generation.md) · [样片返修](references/take-continuity.md#决定是否重做) |
+| 同一条片要交横版、竖版、短版或配音版 | 拍前规划裁框、字幕留白和可复用镜头。交付前对照实际文件检查画幅、时长、声轨、声画同步和需要单独交接的图层。[多版本交付](references/delivery-versions.md) |
+| 看中某种拍法，想用到自己的片子里 | 从 33 条按片种整理的拍法示例找起点。拆公开案例时，分别核对作者说明、参考素材、画布参数和能看到的成片，再提炼适合本镜的做法。[片种拍法](references/genre-setups.md) · [公开案例拆解](references/cases-and-tools.md) |
+
+分镜和提示词可以直接在对话里完成。实际在 LibTV、即梦或 TapNow 建节点和提交生成，需要当前客户端能访问对应的平台和项目。只有对话可用时，交付物会写明逐镜提示词、素材绑定、参数和待提交状态。
+
+支持自动选择技能的客户端可按任务调用。例如讨论接拍时，只说“这条接不上”，就会沿用前文已采用的版本。经样片验证的改法和用户明确的长期偏好可保存到个人技能副本。安装目录只读时，使用已有且获准写入的制作约定，或交付一条可复制的待保存规则。
 
 ## 腾讯 WorkBuddy
 
@@ -24,12 +39,6 @@
 ```sh
 git clone https://github.com/chushangweia-commits/ai-video-workflow.git ~/.codex/skills/ai-video-workflow
 ```
-
-## 可以直接做什么
-
-- 分镜、提示词、参考素材绑定清单和试镜方案可以在对话里完成。实际在 LibTV、即梦或 TapNow 建节点、提交生成，需要当前客户端能访问对应的平台和项目。只有对话可用时，技能会给出可粘贴的提示词和设置，并标明哪些镜头待提交。
-- 上传样片后，可按实际能看到和听到的内容验收动作、接点、声音及横竖版裁框。需要从本地视频提取首尾帧时可用随附脚本，需 Python 3 和 FFmpeg。也可以提供从采用片段剪辑出点导出的画面。[续拍与取帧](references/take-continuity.md) · [交付检查](references/delivery-versions.md)
-- 长期偏好和经样片验证、可以复用的改法会进入个人可写的技能副本。安装目录只读时，技能会根据可用权限保存到已有制作约定，或把待保存的条目随交付给出。
 
 ## 来源
 
